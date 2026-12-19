@@ -120,7 +120,7 @@ ul, ol { padding: 0; list-style: none; }
   font-weight: 800;
   font-variation-settings: "wdth" 72;
   letter-spacing: -0.02em;
-  max-width: 14ch;
+  max-width: 20ch;
 }
 .hero-lede { margin-top: 1.75rem; font-size: var(--step-1); line-height: 1.5; color: var(--ink-2); max-width: 38em; }
 .hero-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 2rem; }
@@ -202,8 +202,8 @@ ul, ol { padding: 0; list-style: none; }
     gap: 0 .5rem;
     width: 100%; max-width: 30rem;
   }
-  .stations { grid-template-columns: none; grid-template-rows: 2rem repeat(7, 2.75rem); }
-  .stations li:first-child { grid-column: auto; grid-row: 2; }
+  .stations { grid-template-columns: none; grid-template-rows: repeat(7, 2.75rem); padding-top: 2rem; }
+  .stations li:first-child { grid-column: auto; }
   .stations li { text-align: left; display: flex; align-items: center; line-height: 1.15; }
 
   .track-row { grid-template-columns: none; grid-template-rows: 2rem calc(7 * 2.75rem); justify-items: center; }
@@ -295,8 +295,9 @@ ul, ol { padding: 0; list-style: none; }
 
 /* deploy */
 .deploy { margin-top: 3.5rem; display: grid; grid-template-columns: 1.15fr 1fr; gap: clamp(2rem, 5vw, 4.5rem); }
+.deploy > * { min-width: 0; }
 .steps { counter-reset: step; display: grid; gap: 2rem; }
-.steps > li { counter-increment: step; position: relative; padding-left: 3.25rem; }
+.steps > li { counter-increment: step; position: relative; padding-left: 3.25rem; min-width: 0; }
 .steps > li::before {
   content: counter(step); position: absolute; left: 0; top: -.15rem;
   width: 2.1rem; height: 2.1rem; display: grid; place-items: center;
@@ -310,7 +311,7 @@ ul, ol { padding: 0; list-style: none; }
   background: var(--ink); color: var(--paper); border-radius: var(--radius-s);
   padding: .7rem .7rem .7rem 1rem;
 }
-.code code { flex: 1; font: 500 .9rem/1.4 ui-monospace, "SF Mono", Menlo, Consolas, monospace; overflow-x: auto; white-space: nowrap; }
+.code code { flex: 1; min-width: 0; font: 500 .9rem/1.4 ui-monospace, "SF Mono", Menlo, Consolas, monospace; overflow-x: auto; white-space: nowrap; }
 .copy {
   font: 600 .8rem var(--font); color: var(--paper); background: transparent; cursor: pointer;
   border: 1px solid #4A5872; border-radius: var(--radius-s); padding: .3rem .7rem;
@@ -318,8 +319,8 @@ ul, ol { padding: 0; list-style: none; }
 .copy:hover { border-color: var(--paper); }
 .setup { background: var(--white); border: 1px solid var(--rule); border-radius: var(--radius-m); padding: 1.75rem; align-self: start; }
 .setup-list { margin-top: 1.25rem; counter-reset: s; display: grid; gap: .9rem; }
-.setup-list li { counter-increment: s; display: grid; grid-template-columns: 1.75rem 1fr; color: var(--ink-2); font-size: var(--step--1); line-height: 1.5; }
-.setup-list li::before { content: counter(s); font-weight: 700; color: var(--track); }
+.setup-list li { counter-increment: s; position: relative; padding-left: 1.75rem; color: var(--ink-2); font-size: var(--step--1); line-height: 1.5; }
+.setup-list li::before { content: counter(s); position: absolute; left: 0; font-weight: 700; color: var(--track); }
 .setup-list strong { color: var(--ink); }
 @media (max-width: 900px) { .deploy { grid-template-columns: 1fr; } }
 
@@ -361,3 +362,9 @@ ul, ol { padding: 0; list-style: none; }
 }
 
 .setup-list code { font: 500 .85em ui-monospace, "SF Mono", Menlo, Consolas, monospace; background: var(--paper-2); padding: .1em .35em; border-radius: 3px; color: var(--ink); }
+
+@media (max-width: 560px) {
+  .entry-picker { display: flex; flex-direction: column; width: 100%; }
+  .entry-picker button { text-align: left; }
+  .entry-picker button + button { border-left: 0; border-top: 2px solid var(--ink); }
+}
