@@ -168,9 +168,10 @@ ul, ol { padding: 0; list-style: none; }
 }
 .track-fill {
   position: absolute; left: 0; top: 50%; height: 3px; transform: translateY(-50%);
-  background: var(--track); width: 0;
-  transition: width .6s ease-out;
+  background: var(--track); width: var(--progress, 0%);
+  transition: width .6s ease-out, height .6s ease-out;
 }
+.tl-short { display: none; }
 .gate { position: relative; justify-self: center; width: 14px; height: 14px; border-radius: 50%; background: #2E3A4D; border: 2px solid #4A5872; transition: background-color .25s, border-color .25s, transform .25s; }
 .gate.is-active { background: var(--hold); border-color: var(--hold); transform: scale(1.25); }
 .gate.is-done { background: var(--pass-lit); border-color: var(--pass-lit); }
@@ -186,6 +187,37 @@ ul, ol { padding: 0; list-style: none; }
   border: 1px solid #4A5872; border-radius: var(--radius-s); padding: .3rem .8rem; cursor: pointer;
 }
 .board-toggle:hover { border-color: var(--paper); }
+
+/* Narrow screens: the board turns vertical. Stations run down the left,
+   each requirement is a vertical track, people sit at the top and bottom. */
+@media (max-width: 900px) {
+  .board-inner { grid-template-columns: 1fr; min-width: 0; gap: 1.75rem; padding-top: 2rem; }
+  .post { grid-template-columns: auto 1fr; column-gap: .75rem; align-items: center; }
+  .post .signal { grid-row: span 2; }
+  .post-out { text-align: left; justify-items: stretch; }
+
+  .tracks {
+    grid-auto-flow: column;
+    grid-template-columns: 6.5rem repeat(4, minmax(0, 1fr));
+    gap: 0 .5rem;
+    width: 100%; max-width: 30rem;
+  }
+  .stations { grid-template-columns: none; grid-template-rows: 2rem repeat(7, 2.75rem); }
+  .stations li:first-child { grid-column: auto; grid-row: 2; }
+  .stations li { text-align: left; display: flex; align-items: center; line-height: 1.15; }
+
+  .track-row { grid-template-columns: none; grid-template-rows: 2rem calc(7 * 2.75rem); justify-items: center; }
+  /* the long label stays available to screen readers */
+  .tl-long { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .tl-short { display: inline; }
+
+  .track-line { grid-template-columns: none; grid-template-rows: repeat(7, 1fr); height: 100%; width: 28px; justify-items: center; }
+  .track-line::before { left: 50%; right: auto; top: 0; bottom: 0; width: 3px; height: auto; transform: translateX(-50%); }
+  .track-fill { left: 50%; top: 0; width: 3px; height: var(--progress, 0%); transform: translateX(-50%); }
+  .gate { align-self: center; }
+
+  .board figcaption { flex-wrap: wrap; }
+}
 
 /* ---------- sections ---------- */
 .section { padding-block: clamp(4rem, 9vw, 7rem); }

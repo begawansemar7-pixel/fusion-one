@@ -36,14 +36,14 @@ const STATIONS = 7;
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 const tracksEl = document.getElementById("tracks");
 const rows = [
-  { label: "Requirement 1", pos: 5 },
-  { label: "Requirement 2", pos: 2 },
-  { label: "Requirement 3", pos: 0 },
-  { label: "Requirement N", pos: -3 },
+  { id: "1", pos: 5 },
+  { id: "2", pos: 2 },
+  { id: "3", pos: 0 },
+  { id: "N", pos: -3 },
 ].map((r) => {
   const row = document.createElement("div");
   row.className = "track-row";
-  row.innerHTML = `<span class="track-label">${r.label}</span><div class="track-line"><span class="track-fill"></span>${'<span class="gate"></span>'.repeat(STATIONS)}</div>`;
+  row.innerHTML = `<span class="track-label"><span class="tl-long">Requirement ${r.id}</span><span class="tl-short" aria-hidden="true">R${r.id}</span></span><div class="track-line"><span class="track-fill"></span>${'<span class="gate"></span>'.repeat(STATIONS)}</div>`;
   tracksEl.appendChild(row);
   return { ...r, fill: row.querySelector(".track-fill"), gates: [...row.querySelectorAll(".gate")] };
 });
@@ -54,7 +54,7 @@ function render(row) {
     g.classList.toggle("is-active", i === row.pos);
   });
   const p = Math.max(0, Math.min(row.pos, STATIONS - 1));
-  row.fill.style.width = row.pos < 0 ? "0%" : `${((p + 0.5) / STATIONS) * 100}%`;
+  row.fill.style.setProperty("--progress", row.pos < 0 ? "0%" : `${((p + 0.5) / STATIONS) * 100}%`);
 }
 
 function tick() {
