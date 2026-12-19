@@ -1,10 +1,9 @@
 // Fusion One landing page
-// Edit these links when the Fusion One repository and docs are public.
 const LINKS = {
-  repo: "https://github.com/your-org/fusion-one",
-  docs: "https://github.com/your-org/fusion-one/tree/main/docs",
-  releases: "https://github.com/your-org/fusion-one/releases",
-  issues: "https://github.com/your-org/fusion-one/issues",
+  repo: "https://github.com/begawansemar7-pixel/fusion-one",
+  docs: "https://github.com/begawansemar7-pixel/fusion-one#readme",
+  releases: "https://github.com/begawansemar7-pixel/fusion-one/releases",
+  issues: "https://github.com/begawansemar7-pixel/fusion-one/issues",
 };
 
 document.querySelectorAll("[data-link]").forEach((a) => {
