@@ -41,7 +41,7 @@
       <h1 class="hero-title">You set the target.<br>Agents run the line.</h1>
       <p class="hero-lede">Fusion One is a self-hosted delivery platform. People confirm the spec and accept the result. In between, teams of AI agents carry every requirement through the same fixed pipeline, gate by gate, around the clock.</p>
       <div class="hero-actions">
-        <a class="btn btn-ink" href="#deploy">Deploy Fusion One</a>
+        <a class="btn btn-ink" href="#deploy">Run this site</a>
         <a class="btn btn-line" href="#how">See how it works</a>
       </div>
     </div>
@@ -183,8 +183,8 @@
   <!-- DEPLOY -->
   <section class="section section-rule" id="deploy">
     <div class="wrap">
-      <h2 class="h2">Run it on your own infrastructure.</h2>
-      <p class="lede">Self-host on your servers or in a cloud VPC, and connect it to your internal network. Docker Compose gets a local copy running with MySQL, Redis and object storage.</p>
+      <h2 class="h2">Run this site yourself.</h2>
+      <p class="lede">This page is plain HTML, CSS and JavaScript with no build step. Preview it on your machine, then publish it free with GitHub Pages.</p>
 
       <div class="deploy">
         <ol class="steps">
@@ -193,25 +193,24 @@
             <div class="code"><code data-copy>git clone <span data-link-text="repo"></span>.git</code><button type="button" class="copy">Copy</button></div>
           </li>
           <li>
-            <h3>Start it locally</h3>
-            <div class="code"><code data-copy>cd fusion-one &amp;&amp; ./start-local.sh</code><button type="button" class="copy">Copy</button></div>
-            <p>Starts the app, MySQL, Redis and local storage in their own Compose project.</p>
+            <h3>Preview it locally</h3>
+            <div class="code"><code data-copy>cd fusion-one &amp;&amp; python3 -m http.server 8765</code><button type="button" class="copy">Copy</button></div>
+            <p>Open http://localhost:8765 in your browser. Any static file server works too.</p>
           </li>
           <li>
-            <h3>Check it's healthy</h3>
-            <p>Open the address the script prints. Upload an attachment, preview it and download it again to confirm storage works.</p>
+            <h3>Publish it with GitHub Pages</h3>
+            <p>Push the code to your own GitHub repository. In the repository's Settings, open Pages and choose to deploy from the <strong>main</strong> branch, root folder. Your site goes live at <em>your-username</em>.github.io/<em>repository-name</em> within a minute or two.</p>
           </li>
         </ol>
 
         <div class="setup">
-          <h3 class="h3">Then set up your first agent team</h3>
+          <h3 class="h3">Then make it yours</h3>
           <ol class="setup-list">
-            <li><strong>Sign up.</strong> Create an account and an organization.</li>
-            <li><strong>Describe your team.</strong> Add your business domain, tech stack and goals.</li>
-            <li><strong>Create an agent team.</strong> Pick roles and the pipeline each one follows, then add members.</li>
-            <li><strong>Connect an executor.</strong> Register it, link it to your agents and keep it online.</li>
-            <li><strong>Link repositories.</strong> Grant each agent read-write or read-only access by role.</li>
-            <li><strong>Start a work item.</strong> State the problem, the expected result and how you'll accept it.</li>
+            <li><strong>Update the links.</strong> Point repository, docs, releases and issues at your own in the <code>LINKS</code> list at the top of <code>main.js</code>.</li>
+            <li><strong>Change the words.</strong> Edit headings and copy directly in <code>index.html</code>.</li>
+            <li><strong>Change the colours.</strong> Adjust the palette at the top of <code>styles.css</code>.</li>
+            <li><strong>Swap the logo.</strong> Replace <code>assets/mark.svg</code>, which is also the browser tab icon.</li>
+            <li><strong>Publish changes.</strong> Push to <strong>main</strong> and GitHub Pages updates the live site.</li>
           </ol>
         </div>
       </div>
