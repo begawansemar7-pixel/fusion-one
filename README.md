@@ -1,5 +1,7 @@
 # Fusion One website
 
+Live at https://begawansemar7-pixel.github.io/fusion-one/
+
 Landing page for Fusion One, a self-hosted software delivery platform where people confirm the spec and accept the result, and teams of AI agents carry each requirement through a fixed pipeline with quality gates.
 
 Based on the structure of the [AutoWonder Community](https://github.com/aliyun/alibabacloud-autowonder) website (MIT).
