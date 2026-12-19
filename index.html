@@ -1,0 +1,261 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Fusion One · AI-driven software delivery for teams</title>
+<meta name="description" content="Fusion One is a self-hosted software delivery platform. People confirm the spec and accept the result; teams of AI agents carry each requirement through a fixed pipeline with quality gates.">
+<meta name="theme-color" content="#17202E">
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="brand" href="#top" aria-label="Fusion One home">
+      <img src="assets/mark.svg" alt="" width="28" height="28">
+      <span>Fusion One</span>
+    </a>
+    <nav aria-label="Main">
+      <ul class="nav-links">
+        <li><a href="#why">Why</a></li>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#deploy">Deploy</a></li>
+        <li><a href="#learn">Learn</a></li>
+        <li><a href="#docs">Docs</a></li>
+      </ul>
+    </nav>
+    <a class="btn btn-ink nav-cta" data-link="repo" href="#">Source on GitHub</a>
+  </div>
+</header>
+
+<main id="main">
+  <!-- HERO -->
+  <section class="hero" id="top">
+    <div class="wrap">
+      <h1 class="hero-title">You set the target.<br>Agents run the line.</h1>
+      <p class="hero-lede">Fusion One is a self-hosted delivery platform. People confirm the spec and accept the result. In between, teams of AI agents carry every requirement through the same fixed pipeline, gate by gate, around the clock.</p>
+      <div class="hero-actions">
+        <a class="btn btn-ink" href="#deploy">Deploy Fusion One</a>
+        <a class="btn btn-line" href="#how">See how it works</a>
+      </div>
+    </div>
+
+    <figure class="board" aria-labelledby="board-cap">
+      <div class="board-scroll">
+        <div class="board-inner">
+          <div class="post post-in">
+            <span class="signal signal-hold" aria-hidden="true"></span>
+            <strong>You confirm the spec</strong>
+            <span>Goal, scope and acceptance criteria</span>
+          </div>
+
+          <div class="tracks" id="tracks">
+            <ol class="stations" aria-label="Pipeline stations">
+              <li>Clarify</li><li>Build</li><li>Self-check</li><li>Review</li><li>Data &amp; config</li><li>Test</li><li>Deploy to test</li>
+            </ol>
+            <!-- rows injected by main.js -->
+          </div>
+
+          <div class="post post-out">
+            <span class="signal signal-hold" aria-hidden="true"></span>
+            <strong>You accept the result</strong>
+            <span>Evidence attached, merge is your call</span>
+          </div>
+        </div>
+      </div>
+      <figcaption id="board-cap">
+        <span>Illustration of parallel delivery, not live progress.</span>
+        <button class="board-toggle" type="button" aria-pressed="false" id="board-toggle">Pause</button>
+      </figcaption>
+    </figure>
+  </section>
+
+  <!-- WHY -->
+  <section class="section" id="why">
+    <div class="wrap">
+      <h2 class="h2">Writing code faster didn't make delivery faster.</h2>
+      <p class="lede">Coding assistants speed up one step. Clarifying, reviewing, testing and rework still wait on people passing work along. Fusion One runs the whole route.</p>
+
+      <dl class="why">
+        <div class="why-row">
+          <dt>Fast code, slow delivery</dt>
+          <dd><p>Requirements still wait for clarification, review and test. A faster single step rarely shortens the full cycle.</p>
+          <p class="answer">Fusion One runs the full pipeline, so every step moves at the same pace.</p></dd>
+        </div>
+        <div class="why-row">
+          <dt>Hand-offs need babysitting</dt>
+          <dd><p>Tasks and context are spread across tools. Engineers copy information between them and chase status.</p>
+          <p class="answer">Each hand-off is part of the pipeline, with its context attached to the work item.</p></dd>
+        </div>
+        <div class="why-row">
+          <dt>What works is never reused</dt>
+          <dd><p>Good practice lives in one person's chat history or a one-off script. The next task starts from scratch.</p>
+          <p class="answer">Proven practice becomes a reviewed rule, skill or step the whole team reuses.</p></dd>
+        </div>
+      </dl>
+    </div>
+  </section>
+
+  <!-- HOW: principles -->
+  <section class="section section-ink" id="how">
+    <div class="wrap">
+      <h2 class="h2">Three rules hold the line together.</h2>
+      <div class="rules">
+        <article class="rule">
+          <span class="signal signal-route" aria-hidden="true"></span>
+          <h3>A fixed pipeline</h3>
+          <p>Preset rules decide how development, checking and acceptance move forward. The model is called only where reasoning is needed. Progress and results are recorded on the work item, so every step can be traced.</p>
+        </article>
+        <article class="rule">
+          <span class="signal signal-pass" aria-hidden="true"></span>
+          <h3>Quality gates</h3>
+          <p>Checks are built into the pipeline: regression tests, task evals or model review, chosen by risk, with evidence kept. Failed work goes back for a fix. Passing a gate doesn't mean permission to ship. People still approve the merge and the release.</p>
+        </article>
+        <article class="rule">
+          <span class="signal signal-hold" aria-hidden="true"></span>
+          <h3>A platform that learns</h3>
+          <p>Memory at platform, team and agent level keeps what worked. Suggested improvements are reviewed and re-checked before they update rules, skills or steps. Active settings are never changed silently.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- HOW: architecture -->
+  <section class="section" id="architecture">
+    <div class="wrap">
+      <h2 class="h2">Work from the tool you already use.</h2>
+      <p class="lede">Pick a starting point to follow a request through the platform and back.</p>
+
+      <div class="entry-picker" role="radiogroup" aria-label="Starting point">
+        <button type="button" role="radio" aria-checked="true" data-entry="board">Work item board</button>
+        <button type="button" role="radio" aria-checked="false" data-entry="chat">Team chat</button>
+        <button type="button" role="radio" aria-checked="false" data-entry="agent">Your own agent client</button>
+      </div>
+
+      <div class="arch" data-active="board" id="arch">
+        <div class="arch-col">
+          <h3 class="arch-head">You</h3>
+          <ul>
+            <li data-on="board">Built-in work item board</li>
+            <li data-on="chat">Team chat with a Fusion One bot</li>
+            <li data-on="agent">Agent client connected over MCP</li>
+          </ul>
+        </div>
+        <div class="arch-col">
+          <h3 class="arch-head">Platform</h3>
+          <ul>
+            <li data-on="board chat agent">Pipeline orchestration</li>
+            <li data-on="board chat agent">Team memory</li>
+            <li data-on="board chat agent">Audit log and tracing</li>
+          </ul>
+        </div>
+        <div class="arch-col">
+          <h3 class="arch-head">Agent team</h3>
+          <ul class="roles">
+            <li data-on="board chat agent">Clarify</li>
+            <li data-on="board chat agent">Plan</li>
+            <li data-on="board chat agent">Build</li>
+            <li data-on="board chat agent">Review</li>
+            <li data-on="board chat agent">Test</li>
+            <li data-on="board chat agent">Database</li>
+            <li data-on="board chat agent">Resolve conflicts</li>
+          </ul>
+        </div>
+        <div class="arch-col">
+          <h3 class="arch-head">Executors</h3>
+          <ul>
+            <li data-on="board chat agent">Repository and merge requests</li>
+            <li data-on="board chat agent">Build, test and deploy</li>
+            <li data-on="board chat agent">Streamed results back to you</li>
+          </ul>
+        </div>
+      </div>
+      <p class="arch-caption" id="arch-caption" aria-live="polite"></p>
+    </div>
+  </section>
+
+  <!-- DEPLOY -->
+  <section class="section section-rule" id="deploy">
+    <div class="wrap">
+      <h2 class="h2">Run it on your own infrastructure.</h2>
+      <p class="lede">Self-host on your servers or in a cloud VPC, and connect it to your internal network. Docker Compose gets a local copy running with MySQL, Redis and object storage.</p>
+
+      <div class="deploy">
+        <ol class="steps">
+          <li>
+            <h3>Get the code</h3>
+            <div class="code"><code data-copy>git clone <span data-link-text="repo"></span>.git</code><button type="button" class="copy">Copy</button></div>
+          </li>
+          <li>
+            <h3>Start it locally</h3>
+            <div class="code"><code data-copy>cd fusion-one &amp;&amp; ./start-local.sh</code><button type="button" class="copy">Copy</button></div>
+            <p>Starts the app, MySQL, Redis and local storage in their own Compose project.</p>
+          </li>
+          <li>
+            <h3>Check it's healthy</h3>
+            <p>Open the address the script prints. Upload an attachment, preview it and download it again to confirm storage works.</p>
+          </li>
+        </ol>
+
+        <div class="setup">
+          <h3 class="h3">Then set up your first agent team</h3>
+          <ol class="setup-list">
+            <li><strong>Sign up.</strong> Create an account and an organization.</li>
+            <li><strong>Describe your team.</strong> Add your business domain, tech stack and goals.</li>
+            <li><strong>Create an agent team.</strong> Pick roles and the pipeline each one follows, then add members.</li>
+            <li><strong>Connect an executor.</strong> Register it, link it to your agents and keep it online.</li>
+            <li><strong>Link repositories.</strong> Grant each agent read-write or read-only access by role.</li>
+            <li><strong>Start a work item.</strong> State the problem, the expected result and how you'll accept it.</li>
+          </ol>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- LEARN -->
+  <section class="section" id="learn">
+    <div class="wrap">
+      <h2 class="h2">Learn the way of working.</h2>
+      <ul class="learn">
+        <li><a href="#how"><span class="learn-kind">Overview</span><strong>What Fusion One does</strong><span>How agent teams carry a requirement from spec to accepted result.</span></a></li>
+        <li><a href="#how"><span class="learn-kind">Concepts</span><strong>Pipelines, gates and memory</strong><span>Why the pipeline is fixed, what a gate checks, and how practice gets reused.</span></a></li>
+        <li><a data-link="docs" href="#"><span class="learn-kind">Guide</span><strong>Designing hand-offs agents can own</strong><span>Write acceptance criteria and approval points so agents can move on their own and people know when to step in.</span></a></li>
+        <li><a data-link="docs" href="#"><span class="learn-kind">Guide</span><strong>From demo to production</strong><span>Build an agent, measure it on real tasks, and decide when it's ready to deliver on its own.</span></a></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- DOCS -->
+  <section class="section section-rule" id="docs">
+    <div class="wrap docs">
+      <div>
+        <h2 class="h2">Docs and community</h2>
+        <p class="lede">Read the guides, follow releases and report problems in the open.</p>
+      </div>
+      <ul class="doc-links">
+        <li><a data-link="docs" href="#">Documentation</a><span>Deployment, setup and daily use</span></li>
+        <li><a data-link="releases" href="#">Releases</a><span>What's new and how to upgrade</span></li>
+        <li><a data-link="issues" href="#">Issues</a><span>Report a bug or ask a question</span></li>
+        <li><a data-link="repo" href="#">Source code</a><span>MIT licensed</span></li>
+      </ul>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer">
+    <div class="brand brand-footer"><img src="assets/mark.svg" alt="" width="24" height="24"><span>Fusion One</span></div>
+    <p>Open source under the MIT License. Built on <a href="https://github.com/aliyun/alibabacloud-autowonder">AutoWonder Community</a> (MIT).</p>
+    <a href="#top">Back to top</a>
+  </div>
+</footer>
+
+<script src="main.js"></script>
+</body>
+</html>
