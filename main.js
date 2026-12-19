@@ -14,6 +14,23 @@ document.querySelectorAll("[data-link-text]").forEach((el) => {
   el.textContent = LINKS[el.dataset.linkText] || "";
 });
 
+/* ---------- menu on narrow screens ---------- */
+const navToggle = document.querySelector(".nav-toggle");
+const navLinks = document.getElementById("nav-links");
+function setMenu(open) {
+  navToggle.setAttribute("aria-expanded", String(open));
+  navLinks.classList.toggle("is-open", open);
+}
+navToggle.addEventListener("click", () => setMenu(navToggle.getAttribute("aria-expanded") !== "true"));
+navLinks.addEventListener("click", (e) => { if (e.target.closest("a")) setMenu(false); });
+document.addEventListener("keydown", (e) => {
+  if (e.key === "Escape" && navLinks.classList.contains("is-open")) { setMenu(false); navToggle.focus(); }
+});
+document.addEventListener("click", (e) => {
+  if (!e.target.closest(".site-nav")) setMenu(false);
+});
+window.matchMedia("(min-width: 981px)").addEventListener("change", (e) => { if (e.matches) setMenu(false); });
+
 /* ---------- signal board ---------- */
 const STATIONS = 7;
 const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
